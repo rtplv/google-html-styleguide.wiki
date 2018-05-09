@@ -74,17 +74,42 @@ _Оригинальную статью можно найти [здесь](https:
 
 Файлы HTML всегда "дороже" править, чем CSS- и JS-файлы.
 
-Плохо:
+**Плохо:**
 ```html
 <title>HTML отстой</title>
 <link rel="stylesheet" href="base.css" media="screen">
 <link rel="stylesheet" href="grid.css" media="screen">
 <link rel="stylesheet" href="print.css" media="print">
 <h1 style="font-size: 1em;">HTML отстой</h1>
-<p>I’ve read about this on a few sites but now I’m sure:
-  <u>HTML is stupid!!1</u>
-<center>I can’t believe there’s no way to control the styling of
-  my website without doing everything all over again!</center>
+<p>Я читал об этом на многих сайтах и теперь я уверен:
+  <u>HTML это тупость!!1</u>
+<center>Я не могу поверить, что нет возможности контролировать HTML-стили не написав их заново!</center>
+```
+
+**Хорошо:**
+```html
+<!DOCTYPE html>
+<title>My first CSS-only redesign</title>
+<link rel="stylesheet" href="default.css">
+<h1>My first CSS-only redesign</h1>
+<p>Я читал об этом на нескольких сайтах, но сегодня я окончательно понял: разделяя ответственность, HTML моего сайта выглядит более очевидным.
+<p>Это замечательно!</p>
+```
+
+### Ссылки на объекты
+
+Не используйте ссылки на объекты, такие как `&mdash;`, `&rdquo;`, или `&#x263a`;. Не стоит надеяться на то, что одна и та же кодировка UTF-8 будет использована для файлов и редакторов, а также для команд.
+
+Единственные исключения применяются, к символам со специальным значением в HTML (например, < и &), а также к элементам управления или "невидимым" символам (например, неразрывный пробел).
+
+**Плохо:**
+```javascript
+Символ валюты евро - &ldquo;&eur;&rdquo;.
+```
+
+**Хорошо:**
+```javascript
+Символ валюты евро - “€”.
 ```
 
 
